@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gill — Selected Works</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.thumbnails {
+  position: fixed;
+  top: 24px;
+  left: 16px;
+  width: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thumbnails button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumbnails img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 70px;
+}
+
+.artwork {
+  text-align: center;
+  width: 100%;
+}
+
+#painting {
+  display: block;
+  max-width: 340px;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+#art-title {
+  font-family: 'Edwardian Script ITC',
+  'Pinyon Script', cursive;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 25px 0 18px;
+}
+
+.details {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  line-height: 2.2;
+}
+
+.details p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .thumbnails {
+    left: 10px;
+    top: 18px;
+    width: 30px;
+  }
+
+  .thumbnails img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gallery {
+    padding: 45px 48px;
+  }
+
+  #painting {
+    max-width: 280px;
+  }
+
+  #art-title {
+    font-size: 28px;
+  }
+
+  .details {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="thumbnails" id="thumbnails"
+aria-label="Selected artworks"></nav>
+
+<main class="gallery">
+  <section class="artwork">
+    <img id="painting" src="IMG_7952.jpeg"
+    alt="No Impression by Gill">
+
+    <h1 id="art-title">‘No Impression’</h1>
+
+    <div class="details">
+      <p id="medium">OIL PASTEL ON PAPER</p>
+      <p>BY</p>
+      <p>GILL</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const artworks = [
+  {
+    image: "IMG_7952.jpeg",
+    title: "No Impression",
+    medium: "OIL PASTEL ON PAPER"
+  }
+];
+
+const thumbnails =
+  document.getElementById("thumbnails");
+
+artworks.forEach(art => {
+  const button = document.createElement("button");
+  const img = document.createElement("img");
+
+  img.src = art.image;
+  img.alt = art.title;
+  button.appendChild(img);
+
+  button.onclick = () => {
+    document.getElementById("painting").src = art.image;
+    document.getElementById("painting").alt = art.title + " by Gill";
+    document.getElementById("art-title").textContent =
+      "‘" + art.title + "’";
+    document.getElementById("medium").textContent =
+      art.medium;
+  };
+
+  thumbnails.appendChild(button);
+});
+</script>
+
+</body>
+</html>
