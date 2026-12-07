@@ -23,17 +23,17 @@
       font-weight: 300;
     }
 
-    header {
-  position: fixed;
-  top: 24px;
-  right: 20px;
-  font-size: 9px;
-  font-weight: 300;
-  letter-spacing: 1.5px;
-  white-space: nowrap;
-  z-index: 10;
-  text-transform: uppercase;
-}
+    .site-header {
+      position: fixed;
+      top: 24px;
+      right: 20px;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      z-index: 10;
+      text-transform: uppercase;
+    }
 
     .notes {
       min-height: 100svh;
@@ -65,21 +65,47 @@
     }
 
     .poem {
+      display: grid;
       font-size: 8px;
       letter-spacing: 1.3px;
       line-height: 1.8;
       text-transform: uppercase;
     }
 
-    .poem p {
+    .language {
+      grid-area: 1 / 1;
+      transition: opacity 1s ease;
+    }
+
+    .language p {
       margin: 0 0 18px;
     }
 
+    .language.inactive {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .translation {
-      margin-top: 20px;
+      display: block;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 6px;
+      font-family: inherit;
+      font-weight: 300;
       font-size: 7px;
       letter-spacing: 1.3px;
       text-transform: uppercase;
+      color: #111111;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.5s ease;
+    }
+
+    .translation:hover {
+      opacity: 0.4;
     }
 
     footer {
@@ -109,12 +135,18 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .language {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
 
 <body>
 
-  <header>
+  <header class="site-header">
     Gill, Kings Cross, Sydney
   </header>
 
@@ -129,32 +161,65 @@
 
       <div class="poem">
 
-        <p>
-          The poet is a faker.<br>
-          He fakes so completely<br>
-          That he even fakes the pain<br>
-          He truly feels.
-        </p>
+        <div id="english" class="language" lang="en">
 
-        <p>
-          And those who read what he writes,<br>
-          In the pain they read, feel deeply,<br>
-          Not the two pains that were his,<br>
-          But only the one they do not have.
-        </p>
+          <p>
+            The poet is a faker.<br>
+            He fakes so completely<br>
+            That he even fakes the pain<br>
+            He truly feels.
+          </p>
 
-        <p>
-          And so, along its circular tracks,<br>
-          To entertain the mind,<br>
-          Runs that wind-up train<br>
-          We call the heart.
-        </p>
+          <p>
+            And those who read what he writes,<br>
+            In the pain they read, feel deeply,<br>
+            Not the two pains that were his,<br>
+            But only the one they do not have.
+          </p>
+
+          <p>
+            And so, along its circular tracks,<br>
+            To entertain the mind,<br>
+            Runs that wind-up train<br>
+            We call the heart.
+          </p>
+
+        </div>
+
+        <div id="portuguese" class="language inactive" lang="pt" aria-hidden="true">
+
+          <p>
+            O poeta é um fingidor.<br>
+            Finge tão completamente<br>
+            Que chega a fingir que é dor<br>
+            A dor que deveras sente.
+          </p>
+
+          <p>
+            E os que leem o que escreve,<br>
+            Na dor lida sentem bem,<br>
+            Não as duas que ele teve,<br>
+            Mas só a que eles não têm.
+          </p>
+
+          <p>
+            E assim nas calhas de roda<br>
+            Gira, a entreter a razão,<br>
+            Esse comboio de corda<br>
+            Que se chama coração.
+          </p>
+
+        </div>
 
       </div>
 
-      <div class="translation">
+      <button
+        id="translation"
+        class="translation"
+        onclick="switchLanguage()"
+        aria-label="Read Portuguese original">
         English translation
-      </div>
+      </button>
 
     </div>
   </main>
@@ -162,6 +227,66 @@
   <footer>
     <a href="index.html">Paintings</a>
   </footer>
+
+  <script>
+
+    let isEnglish = true;
+    let switching = false;
+
+    function switchLanguage() {
+
+      if (switching) return;
+      switching = true;
+
+      const english = document.getElementById('english');
+      const portuguese = document.getElementById('portuguese');
+      const label = document.getElementById('translation');
+
+      const current = isEnglish ? english : portuguese;
+      const next = isEnglish ? portuguese : english;
+
+      const duration = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 0 : 1000;
+
+      current.style.opacity = '0';
+      label.style.opacity = '0';
+
+      setTimeout(() => {
+
+        current.classList.add('inactive');
+        current.setAttribute('aria-hidden', 'true');
+
+        next.style.opacity = '0';
+        next.classList.remove('inactive');
+        next.removeAttribute('aria-hidden');
+
+        isEnglish = !isEnglish;
+
+        label.textContent = isEnglish
+          ? 'English translation'
+          : 'Portuguese original';
+
+        label.setAttribute('aria-label', isEnglish
+          ? 'Read Portuguese original'
+          : 'Read English translation');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            next.style.opacity = '1';
+            label.style.opacity = '1';
+          });
+        });
+
+        setTimeout(() => {
+          switching = false;
+        }, duration);
+
+      }, duration);
+
+    }
+
+  </script>
 
 </body>
 </html>
