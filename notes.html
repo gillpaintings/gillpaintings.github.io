@@ -22,18 +22,17 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
     }
-  header .site-header {
 
-  top: 18px;
-
-  right: 12px;
-
-  font-size: 8px;
-
-  letter-spacing: 1.2px;
-
-  line-height: 1;
-}
+    .site-header {
+      position: fixed;
+      top: 24px;
+      right: 20px;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      z-index: 10;
+    }
 
     .notes {
       min-height: 100svh;
@@ -131,28 +130,22 @@
 
     @media (max-width: 600px) {
 
-  .notes {
+      .site-header {
+        top: 18px;
+        right: 12px;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+      }
 
-    padding: 60px 20px;
+      .notes {
+        padding: 60px 20px;
+      }
 
-  }
-
-  .site-header {
-
-    font-size: 8px;
-
-    letter-spacing: 1.3px;
-
-    top: 24px;
-
-    right: 12px;
-
-  }
-
-}
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .language {
+      .language,
+      .translation {
         transition: none;
       }
     }
@@ -162,9 +155,9 @@
 
 <body>
 
-  <header class="site-header">
-    Gill, Kings Cross, Sydney
-  </header>
+  <div class="site-header">
+    GILL, KINGS CROSS, SYDNEY
+  </div>
 
   <main class="notes">
     <div class="content">
@@ -202,7 +195,10 @@
 
         </div>
 
-        <div id="portuguese" class="language inactive" lang="pt" aria-hidden="true">
+        <div id="portuguese"
+             class="language inactive"
+             lang="pt"
+             aria-hidden="true">
 
           <p>
             O poeta é um fingidor.<br>
@@ -232,6 +228,7 @@
       <button
         id="translation"
         class="translation"
+        type="button"
         onclick="switchLanguage()"
         aria-label="Read Portuguese original">
         English translation
@@ -283,9 +280,12 @@
           ? 'English translation'
           : 'Portuguese original';
 
-        label.setAttribute('aria-label', isEnglish
-          ? 'Read Portuguese original'
-          : 'Read English translation');
+        label.setAttribute(
+          'aria-label',
+          isEnglish
+            ? 'Read Portuguese original'
+            : 'Read English translation'
+        );
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
