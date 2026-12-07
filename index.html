@@ -22,7 +22,7 @@
       "artMedium": "Oil pastel",
       "artworkSurface": "Paper",
       "image": "https://gillpaintings.github.io/IMG_7952.jpeg",
-      "description": "Expressive oil pastel portrait of a woman wearing a yellow hat."
+      "description": "Expressive oil pastel painting of a woman wearing a yellow hat."
     },
     {
       "@type": "VisualArtwork",
@@ -263,6 +263,10 @@ artworks.forEach(art => {
   button.appendChild(img);
 
   button.onclick = () => {
+    const artwork = document.querySelector(".artwork");
+artwork.classList.remove("fade");
+void artwork.offsetWidth;
+artwork.classList.add("fade");
 
     document.getElementById("painting").src = art.image;
 
