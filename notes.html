@@ -1,171 +1,164 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes — Gill</title>
 
-<title>Notes — Gill</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
 
-<style>
+    * {
+      box-sizing: border-box;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+    }
 
-body {
-  margin: 0;
-  background: #ffffff;
-  color: #000000;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 300;
-}
+    header {
+      position: absolute;
+      top: 24px;
+      right: 14px;
+      font-size: 8px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
 
-.site-header {
-  position: fixed;
-  top: 24px;
-  right: 20px;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  white-space: nowrap;
-}
+    .notes {
+      min-height: 100svh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 70px 24px;
+    }
 
-.notes {
-  min-height: 100svh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 70px 24px;
-}
+    .content {
+      width: max-content;
+      max-width: 100%;
+      text-align: left;
+    }
 
-.content {
-  width: max-content;
-  max-width: 100%;
-  text-align: left;
-}
+    h1 {
+      font-family: 'Edwardian Script ITC', 'Pinyon Script', cursive;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
 
-h1 {
-  font-family: 'Edwardian Script ITC', 'Pinyon Script', cursive;
-  font-size: 36px;
-  font-weight: 400;
-  margin: 0 0 12px;
-}
+    .author {
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
 
-.label {
-  font-size: 8px;
-  font-weight: 300;
-  letter-spacing: 1.5px;
-}
+    .poem {
+      font-size: 8px;
+      letter-spacing: 1.3px;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
 
-.poem {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 8px;
-  font-weight: 300;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  text-align: left;
-  line-height: 1.8;
-  margin-top: 26px;
-}
+    .poem p {
+      margin: 0 0 18px;
+    }
 
-.poem p {
-  margin: 0 0 18px;
-}
+    .translation {
+      margin-top: 20px;
+      font-size: 7px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
 
-.translation {
-  font-size: 7px;
-  font-weight: 300;
-  letter-spacing: 1.5px;
-}
+    footer {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+    }
 
-.back {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 7px;
-  font-weight: 300;
-  letter-spacing: 1.5px;
-  color: #000000;
-  text-decoration: none;
-  padding: 12px;
-  background: #ffffff;
-}
+    footer a {
+      color: #111111;
+      text-decoration: none;
+      font-size: 7px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: opacity 0.5s ease;
+    }
 
-@media (max-width: 600px) {
+    footer a:hover {
+      opacity: 0.4;
+    }
 
-  .site-header {
-    top: 18px;
-    right: 12px;
-    font-size: 8px;
-    letter-spacing: 1.2px;
-  }
+    @media (max-width: 600px) {
+      .notes {
+        padding: 60px 20px;
+      }
+    }
 
-  .notes {
-    padding: 60px 20px;
-  }
-
-}
-
-</style>
-
+  </style>
 </head>
 
 <body>
 
-<header class="site-header">
-  GILL, KINGS CROSS, SYDNEY
-</header>
+  <header>
+    Gill, Kings Cross, Sydney
+  </header>
 
-<main class="notes">
+  <main class="notes">
+    <div class="content">
 
-<div class="content">
+      <h1>Autopsicografia</h1>
 
-<h1>Autopsicografia</h1>
+      <div class="author">
+        Fernando Pessoa, 1931
+      </div>
 
-<div class="label">
-  FERNANDO PESSOA, 1931
-</div>
+      <div class="poem">
 
-<div class="poem">
+        <p>
+          The poet is a faker.<br>
+          He fakes so completely<br>
+          That he even fakes the pain<br>
+          He truly feels.
+        </p>
 
-<p>
-The poet is a faker.<br>
-He fakes so completely<br>
-That he even fakes the pain<br>
-He truly feels.
-</p>
+        <p>
+          And those who read what he writes,<br>
+          In the pain they read, feel deeply,<br>
+          Not the two pains that were his,<br>
+          But only the one they do not have.
+        </p>
 
-<p>
-And those who read what he writes,<br>
-In the pain they read, feel deeply,<br>
-Not the two pains that were his,<br>
-But only the one they do not have.
-</p>
+        <p>
+          And so, along its circular tracks,<br>
+          To entertain the mind,<br>
+          Runs that wind-up train<br>
+          We call the heart.
+        </p>
 
-<p>
-And so, along its circular tracks,<br>
-To entertain the mind,<br>
-Runs that wind-up train<br>
-We call the heart.
-</p>
+      </div>
 
-</div>
+      <div class="translation">
+        English translation
+      </div>
 
-<div class="translation">
-  ENGLISH TRANSLATION
-</div>
+    </div>
+  </main>
 
-</div>
-
-</main>
-
-<a class="back" href="index.html">PAINTINGS</a>
+  <footer>
+    <a href="index.html">Paintings</a>
+  </footer>
 
 </body>
-
 </html>
